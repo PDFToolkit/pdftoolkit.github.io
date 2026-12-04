@@ -752,6 +752,13 @@ class Site:
             route = next((old for old, new in ENGLISH_ROUTES.items() if new == route), route) or 'index.html'
             fragment = self.fragment_for(route, parsed.fragment)
             return self.url(route) + ('?' + parsed.query if parsed.query else '') + ('#' + fragment if fragment else '')
+        if not parsed.scheme and not parsed.netloc and not parsed.path and parsed.fragment:
+            # Fragment-only links need the same real-heading resolution as links
+            # naming this Markdown file; leave custom or unknown fragments alone.
+            route = self.markdown_routes.get((owner, canonical_source(owner, source)))
+            if route:
+                fragment = self.fragment_for(route, parsed.fragment)
+                return ('?' + parsed.query if parsed.query else '') + '#' + fragment
         if parsed.scheme or parsed.netloc or not parsed.path:
             return href
         if parsed.path.startswith('/'):

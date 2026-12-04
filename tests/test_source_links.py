@@ -187,6 +187,57 @@ class SourceLinksTest(unittest.TestCase):
                     self.assertEqual('/' + ('fr/' if language == 'fr' else '') + route + '#' + expected, self.site.rewrite_link('docs/coverage.md', 'graphics.md#' + fragment, owner))
             self.assertEqual('unknown-%C3%A9', self.site.fragment_for(route, 'unknown-%C3%A9'))
 
+    def test_fragment_only_links_use_the_same_real_heading_map_in_both_languages(self):
+        owner, _ = self.register_html_guides()
+        route = 'modules/to-html/graphics.html'
+        french = 'echantillons-dimage-natifs-et-cadrage-fax'
+        english = 'native-image-samples-and-fax-framing'
+        self.site.anchor_maps[route] = {'en': {english: french}, 'fr': {french: english}}
+        for language, source, expected in [('fr', 'docs/fr/graphics.md', french), ('en', 'docs/graphics.md', english)]:
+            self.site.language = language
+            for fragment in ('échantillons-dimage-natifs-et-cadrage-fax', '%C3%A9chantillons-dimage-natifs-et-cadrage-fax', french, english):
+                for query in ('', '?mode=compact'):
+                    with self.subTest(language=language, fragment=fragment, query=query):
+                        self.assertEqual(query + '#' + expected, self.site.rewrite_link(source, query + '#' + fragment, owner))
+            for href in ('#custom-é', '#custom-%C3%A9', '?mode=compact#custom-é', '#', '', '?mode=compact',
+                         'https://example.test/#échantillons-dimage-natifs-et-cadrage-fax'):
+                self.assertEqual(href, self.site.rewrite_link(source, href, owner))
+        self.assertEqual('#échantillons-dimage-natifs-et-cadrage-fax',
+                         self.site.rewrite_link('unregistered.md', '#échantillons-dimage-natifs-et-cadrage-fax', owner))
+
+    def test_html_font_matching_local_link_resolves_with_published_french_heading_text(self):
+        from check_site import Document
+        from guide_headings import translated_anchors
+        owner = 'pdftoolkit/html-to-pdf'
+        route = 'modules/from-html/usage.html'
+        module = self.root / 'from-html'
+        (module / 'docs/fr').mkdir(parents=True)
+        # The heading and local-link bytes reproduce the published 0.5/0.6 usage guide.
+        original = 'appariement-des-polices-et-repli-par-caractère'
+        french = 'appariement-des-polices-et-repli-par-caractere'
+        english = 'font-matching-and-per-character-fallback'
+        (module / 'docs/fr/usage.md').write_text('# Utilisation\n\n## Polices\n\n'
+            + 'Selon l’[appariement des polices](#' + original + ').\n\n'
+            + '### Appariement des polices et repli par caractère\n\nTexte.\n')
+        (module / 'docs/usage.md').write_text('# Usage\n\n## Fonts\n\n'
+            + 'See [font matching](#' + english + ').\n\n'
+            + '### Font matching and per-character fallback\n\nText.\n')
+        self.site.package_roots[owner] = module
+        self.site.markdown_routes[(owner, 'docs/usage.md')] = route
+        self.site.anchor_maps = translated_anchors([(owner, 'docs/usage.md', route, 'Usage', 'HTML')], {owner: module})
+        for language, source, anchor in [('fr', 'docs/fr/usage.md', french), ('en', 'docs/usage.md', english)]:
+            self.site.language = language
+            rendered, _ = self.site.render_markdown(owner, source)
+            document = Document(rendered)
+            self.assertIn('#' + anchor, document.links)
+            self.assertNotIn('#' + original, document.links)
+            self.assertIn(anchor, document.ids)
+            self.assertFalse(document.duplicates)
+            self.assertEqual(french, self.site.fragment_for(route, english, 'fr'))
+            self.assertEqual(english, self.site.fragment_for(route, original, 'en'))
+            if language == 'en':
+                self.assertIn(french, document.ids, 'the existing French alias remains available on the English route')
+
     def test_explicit_external_packagist_links_keep_their_exact_destination(self):
         for language in ('en', 'fr'):
             self.site.language = language

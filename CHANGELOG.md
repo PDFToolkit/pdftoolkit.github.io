@@ -9,6 +9,8 @@
 - Generate both examples with their module scripts; retain the complete independent PDF/browser reports, explicit font catalog and browser captures. Verify source, font, PDF and rendered-page hashes, full check inventories and asserted browser differences.
 - Test altered font labels, incomplete checks, missing browser captures and modified previews; keep the two new CSS1 panels and all downloads available in English and French.
 - Preserve the other package selections and demo release. The registry remains explicit: 55 partial entries and 7 unsupported entries, with no complete CSS1 or PDF certification claim.
+- Resolve same-page links through the real localized headings, including accented French fragments, while preserving published IDs and aliases.
+
 
 ## [0.19.0] - 2026-11-09
 
