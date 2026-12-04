@@ -19,7 +19,7 @@ from markdown.extensions.toc import slugify
 from check_sources import select_reader, execution_dependencies
 from guide_headings import translated_anchors
 from html_demo import DemoGallery, DemoSource
-from html_to_pdf_evidence import TextSpacingEvidence
+from html_to_pdf_evidence import BrowserAssets, FontsEvidence, TextEvidence
 from html_to_pdf_examples import HTML_TO_PDF_EXAMPLES, HTML_TO_PDF_EXAMPLE_TITLES, HTML_TO_PDF_SAMPLES, HTML_TO_PDF_STANDARD_EXAMPLES
 from localization import LANGUAGES, ENGLISH_ROUTES, PUBLISHED_ROUTE_ALIASES, canonical_source, localized_source, route_for, translate, translate_interface, ISO2_DESCRIPTIONS_FR, iso2_description
 
@@ -235,15 +235,35 @@ def publish_html_to_pdf_source(source: Path, pdfs: Path, output: Path, example: 
         if report.get('status') != 'pass' or report.get('sourceUnmodified') is not True or report.get('sourceSha256') != receipt.get('sourceSha256') or report.get('receipt') != receipt:
             raise ValueError('HTML-to-PDF historical independent validation is missing or mismatched')
         entry = receipt
-    elif name == 'text-spacing':
-        receipt = json.loads((pdfs / 'html-to-pdf-text-spacing-manifest.json').read_text(encoding='utf-8'))
-        report = json.loads((pdfs / 'html-to-pdf-text-spacing-validation.json').read_text(encoding='utf-8'))
-        browsers = json.loads((pdfs / 'html-to-pdf-text-spacing-browsers.json').read_text(encoding='utf-8'))
+    elif name in TextEvidence.PROFILES:
+        receipt = json.loads((pdfs / f'html-to-pdf-{name}-manifest.json').read_text(encoding='utf-8'))
+        report = json.loads((pdfs / f'html-to-pdf-{name}-validation.json').read_text(encoding='utf-8'))
+        browsers = json.loads((pdfs / f'html-to-pdf-{name}-browsers.json').read_text(encoding='utf-8'))
         font_hash = hashlib.sha256((source / 'tests/Fixtures/fonts/NotoSans-Regular.ttf').read_bytes()).hexdigest()
-        TextSpacingEvidence(receipt, report, browsers).validate(
+        TextEvidence(receipt, report, browsers, name).validate(
             hashlib.sha256((source / relative).read_bytes()).hexdigest(),
             hashlib.sha256((pdfs / (example + '.pdf')).read_bytes()).hexdigest(), font_hash)
         record['fontSha256'] = font_hash
+        entry = receipt
+    elif name == 'fonts':
+        receipt = json.loads((pdfs / 'html-to-pdf-fonts-manifest.json').read_text(encoding='utf-8'))
+        report = json.loads((pdfs / 'html-to-pdf-fonts-validation.json').read_text(encoding='utf-8'))
+        browsers = json.loads((pdfs / 'html-to-pdf-fonts-browsers.json').read_text(encoding='utf-8'))
+        binding_bytes = (source / 'examples/sources/fonts.json').read_bytes()
+        bindings = json.loads(binding_bytes)
+        groups = [bindings['default'], *bindings.get('families', {}).values(), *bindings.get('generic', {}).values()]
+        files = {face['file'] for group in groups for face in group['faces']}
+        allowed = {'tests/Fixtures/fonts/NotoSans-Regular.ttf', *('examples/assets/fonts/Lato-' + face + '.ttf' for face in ['Regular', 'Bold', 'Italic', 'BoldItalic'])}
+        if files != allowed:
+            raise ValueError('Fonts example requires exactly its five explicit font programs')
+        font_files = {file: hashlib.sha256((source / file).read_bytes()).hexdigest() for file in sorted(files)}
+        bindings_hash = hashlib.sha256(binding_bytes).hexdigest()
+        FontsEvidence(receipt, report, browsers).validate(
+            hashlib.sha256((source / relative).read_bytes()).hexdigest(),
+            hashlib.sha256((pdfs / (example + '.pdf')).read_bytes()).hexdigest(), bindings_hash, bindings, font_files)
+        binding_file = example + '.bindings.json'
+        (output / binding_file).write_bytes(binding_bytes)
+        record.update(bindingsDownload='examples/' + binding_file, bindingsSha256=bindings_hash, fontFiles=font_files)
         entry = receipt
     else:
         receipt = json.loads((pdfs / 'html-to-pdf-manifest.json').read_text(encoding='utf-8'))
@@ -265,14 +285,18 @@ def publish_html_to_pdf_source(source: Path, pdfs: Path, output: Path, example: 
             shutil.copyfile(pdfs / original, output / target)
             record[key] = 'examples/' + target
             record[key + 'Sha256'] = hashlib.sha256((output / target).read_bytes()).hexdigest()
-    if name == 'text-spacing':
+    if name in (*TextEvidence.PROFILES, 'fonts'):
         for key, original, suffix in [('generationReceipt', 'manifest', '.manifest.json'),
                                      ('validationReport', 'validation', '.validation.json'),
                                      ('browserReport', 'browsers', '.browsers.json')]:
             target = example + suffix
-            shutil.copyfile(pdfs / f'html-to-pdf-text-spacing-{original}.json', output / target)
+            shutil.copyfile(pdfs / f'html-to-pdf-{name}-{original}.json', output / target)
             record[key] = 'examples/' + target
             record[key + 'Sha256'] = hashlib.sha256((output / target).read_bytes()).hexdigest()
+
+    if name in {'fonts', 'text-formatting'}:
+        record['browserAssets'] = BrowserAssets(browsers, 2 if name == 'fonts' else 16).publish(
+            pdfs / f'html-to-pdf-{name}-browser', output, example + '.browser')
 
 
 def load_sources(path: Path) -> dict[str, dict]:
@@ -859,6 +883,10 @@ class Site:
             description = 'La source historique W3C test5526c.htm est convertie sans modification en PHP. Les boutons radio sont des instantanés statiques explicites. La géométrie vérifiée ne constitue pas une conformité CSS1 complète.'
         if text_spacing:
             description = 'Trois pages PDF natives montrent les espacements signés, les accents combinants et le retrait de première ligne, y compris après pagination. Les mesures Chromium/Firefox et les contrôles PDF sont téléchargeables ; ils ne qualifient pas CSS1 complet.'
+        if example == 'from-html-fonts':
+            description = 'Trois pages PDF natives montrent les tailles, graisses, styles, petites capitales et fontes de repli explicites. Le catalogue des fontes et les rapports indépendants conservent les différences documentées entre les moteurs.'
+        if example == 'from-html-text-formatting':
+            description = 'Deux pages PDF natives montrent les transformations de casse, les décorations de couleur et la justification. Le texte source reste extractible ; les dernières lignes, les sauts explicites et les espaces préservés ne sont pas étirés.'
         provenance = f'<p>Code de <code>{e(record["package"])}</code> · <a href="{e(record["sourceUrl"])}">Consulter la source au commit documenté ↗</a>'
         if is_input:
             provenance += f' · <a href="{e(record["inputSourceUrl"])}">Origine du PDF d’entrée ↗</a>'
@@ -875,10 +903,16 @@ class Site:
         if record['kind'] == 'html-to-pdf':
             html_source = (self.package_roots[record['package']] / record['htmlSource']).read_text(encoding='utf-8')
             console = f'<section class="source-panel" id="{source_id}"><h2>Source HTML</h2><p><a href="{e(self.url(record["htmlSourceDownload"]))}" download>Télécharger la source HTML</a></p><details><summary>Lire la source HTML</summary><pre><code class="language-html">{e(html_source)}</code></pre></details></section>'
-            if historical or text_spacing:
+            if 'generationReceipt' in record:
                 console += f'<p><a href="{e(self.url(record["generationReceipt"]))}" download>Reçu de génération JSON</a> · <a href="{e(self.url(record["validationReport"]))}" download>Validation indépendante JSON</a></p>'
-            if text_spacing:
+            if 'browserReport' in record:
                 console += f'<p><a href="{e(self.url(record["browserReport"]))}" download>Mesures Chromium/Firefox JSON</a></p>'
+            if 'bindingsDownload' in record:
+                console += f'<p><a href="{e(self.url(record["bindingsDownload"]))}" download>Catalogue explicite des fontes JSON</a></p>'
+            if record.get('browserAssets'):
+                captures = ''.join(f'<li><a href="{e(self.url(item["path"]))}" download>{e(Path(item["path"]).name)}</a></li>' for item in record['browserAssets'])
+                console += f'<details><summary>Captures des témoins navigateur</summary><ul>{captures}</ul></details>'
+
         if is_conversion:
             html_result = self.url(f'examples/{example}.html')
             console += f'''<section class="source-panel" id="resultat-html"><div class="panel-intro"><h2>Résultat HTML</h2>
