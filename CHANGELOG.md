@@ -10,6 +10,7 @@
 - Test altered font labels, incomplete checks, missing browser captures and modified previews; keep the two new CSS1 panels and all downloads available in English and French.
 - Preserve the other package selections and demo release. The registry remains explicit: 55 partial entries and 7 unsupported entries, with no complete CSS1 or PDF certification claim.
 - Resolve same-page links through the real localized headings, including accented French fragments, while preserving published IDs and aliases.
+- Pin the documentation build to the qualified Ubuntu 24.04 runner image, preserving Reader's required native image-codec checks when newer distribution builds omit Ghostscript's public JPEG 2000 filter.
 
 
 ## [0.19.0] - 2026-11-09

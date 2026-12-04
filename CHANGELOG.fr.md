@@ -10,6 +10,7 @@
 - Tester les étiquettes de fonte altérées, les contrôles incomplets, les captures manquantes et les aperçus modifiés ; rendre les deux nouveaux panneaux CSS1 et tous leurs téléchargements accessibles en français et anglais.
 - Préserver les autres sélections de packages et la version de la démo. Le registre reste explicite : 55 entrées partielles et 7 non prises en charge, sans annonce de conformité CSS1 complète ou de certification PDF.
 - Résoudre les liens internes à une page depuis ses vrais titres localisés, y compris les fragments français accentués, en conservant les identifiants et alias publiés.
+- Épingler la construction documentaire sur l’image Ubuntu 24.04 qualifiée, en conservant les contrôles natifs obligatoires des codecs d’image de Reader lorsque des distributions plus récentes omettent le filtre public JPEG 2000 de Ghostscript.
 
 
 ## [0.19.0] - 2026-11-09

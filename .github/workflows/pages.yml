@@ -15,7 +15,8 @@ concurrency:
 jobs:
   build:
     name: Build the shared documentation
-    runs-on: ubuntu-latest
+    # Keep the qualified native image filters; newer images may remove JPXDecode.
+    runs-on: ubuntu-24.04
     env:
       COMPOSER_MAX_PARALLEL_HTTP: 4
     steps:
