@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)
 
+## [0.20.0] - 2026-12-04
+
+- Sélectionner HTML vers PDF 0.6.0 et publier sa couverture des polices et de la mise en forme du texte en français et anglais depuis la source exacte publiée.
+- Ajouter le témoin des polices de trois pages et celui de la mise en forme du texte de deux pages : la galerie native compte huit exemples et seize pages PDF, avec les routes existantes préservées.
+- Générer les deux exemples avec les scripts du module ; conserver les rapports PDF/navigateurs indépendants complets, le catalogue de fontes explicite et les captures navigateur. Vérifier les empreintes des sources, fontes, PDF et pages rendues, les inventaires complets des contrôles et les différences navigateur effectivement testées.
+- Tester les étiquettes de fonte altérées, les contrôles incomplets, les captures manquantes et les aperçus modifiés ; rendre les deux nouveaux panneaux CSS1 et tous leurs téléchargements accessibles en français et anglais.
+- Préserver les autres sélections de packages et la version de la démo. Le registre reste explicite : 55 entrées partielles et 7 non prises en charge, sans annonce de conformité CSS1 complète ou de certification PDF.
+
 ## [0.19.0] - 2026-11-09
 
 - Sélectionner HTML vers PDF 0.4.0 et publier ses guides FR/EN sur les espacements et retraits de première ligne depuis la source publiée exacte.
