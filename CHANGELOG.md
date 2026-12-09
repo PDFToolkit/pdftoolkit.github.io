@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)
 
+## [0.20.1] - 2026-12-09
+
+- Select demo 0.4.4. When an import cannot start because the page lacks a browser capability, its message now names that capability; only a page without a secure context is asked to use HTTPS or localhost. Preserve the eleven gallery examples, the runtime packages and every other package selection.
+- Explain in English and French why WebAssembly can be absent from a page in a browser that supports it: the Firefox preference `javascript.options.wasm`, or NoScript's `wasm` permission. Both give the same local report, and the demo does not work around either restriction.
+- State that the report received from the Firefox 157 environment is reproduced in real engines started with WebAssembly switched off, while NoScript itself is not run; its cause there remains unconfirmed.
+
 ## [0.20.0] - 2026-12-04
 
 - Select HTML-to-PDF 0.6.0 and publish its English/French font and text-formatting coverage from the exact released source.

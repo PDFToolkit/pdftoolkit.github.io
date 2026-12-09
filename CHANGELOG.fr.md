@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)
 
+## [0.20.1] - 2026-12-09
+
+- Sélectionner la démo 0.4.4. Quand un import ne peut pas démarrer parce qu’une capacité du navigateur manque à la page, son message nomme désormais cette capacité ; seule une page sans contexte sécurisé est invitée à utiliser HTTPS ou localhost. Les onze exemples de la galerie, les paquets du moteur et toutes les autres sélections de paquets sont préservés.
+- Expliquer en français et en anglais pourquoi WebAssembly peut être absent d’une page dans un navigateur qui le prend en charge : la préférence Firefox `javascript.options.wasm`, ou la permission `wasm` de NoScript. Les deux donnent le même rapport local, et la démo ne contourne aucune de ces restrictions.
+- Préciser que le rapport reçu de l’environnement Firefox 157 est reproduit dans de vrais moteurs lancés avec WebAssembly désactivé, sans exécuter NoScript lui-même ; sa cause dans cet environnement reste à confirmer.
+
 ## [0.20.0] - 2026-12-04
 
 - Sélectionner HTML vers PDF 0.6.0 et publier sa couverture des polices et de la mise en forme du texte en français et anglais depuis la source exacte publiée.
