@@ -73,11 +73,24 @@ explicitly.
 
 The gallery remains available without starting the conversion engine. Imports
 require HTTPS or localhost, Workers, WebAssembly, Web Crypto and
-`DecompressionStream`. Demo 0.4.3 checks these prerequisites, then instantiates a
+`DecompressionStream`. Demo 0.4.4 checks these prerequisites, then instantiates a
 small WebAssembly module inside the conversion Worker. It also tests an actual
 JSPI suspension and resumption before selecting that runtime; otherwise it
 selects bundled Asyncify. Asyncify still requires working WebAssembly and does
 not bypass browser restrictions.
+
+When the page itself lacks a prerequisite, the message names it. Only a page
+without a secure context is asked to use HTTPS or localhost. A page without
+WebAssembly or Workers is asked to check the browser settings and extensions
+that restrict them. Missing Web Crypto functions or `DecompressionStream` call
+for a current browser.
+
+WebAssembly can be absent from a page in a browser that supports it. Two causes
+are known. The Firefox preference `javascript.options.wasm` removes it when set
+to `false`. NoScript deletes the `WebAssembly` object from the pages and Workers
+of a site that has its `script` permission without its `wasm` permission. Allow
+WebAssembly for this site, then reload the page. The demo does not work around
+either restriction.
 
 If startup fails, open **Conversion engine diagnostic** and choose **Copy
 diagnostic**. If clipboard access is unavailable, the report is selected so you
@@ -96,9 +109,13 @@ raw exception messages and stack traces.
 
 Startup deadlines are distinguished from deadlines reached while inspecting or
 converting a PDF. The report identifies the observed stage, not which setting
-or extension caused it. The reported Firefox 157 / Arch Linux / NoScript
-environment has not been reproduced, so its original failure is not confirmed
-resolved. NoScript or another restriction is not inferred from the report alone.
+or extension caused it. Both causes above give the same report:
+`runtime_capability` at `preparing-input`, with the `webAssembly` flag alone
+`false`. That is the report received from the Firefox 157 / Arch Linux /
+NoScript environment. The demo's tests reproduce it in real engines started
+with WebAssembly switched off: Firefox through that preference, Chromium through
+V8 without its JIT compilers. They do not run NoScript itself, so the cause in
+that environment stays unconfirmed until its `wasm` permission is checked there.
 
 ## Read the visual examples
 

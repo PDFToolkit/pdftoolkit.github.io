@@ -27,7 +27,7 @@ workflow de déploiement. Le code PHP, les exemples exécutables, les fixtures
 et les documents de spécification originaux restent dans
 [leurs dépôts de packages](https://github.com/orgs/PDFToolkit/repositories).
 Les guides des modules sont publiés ici à partir de leurs sources versionnées.
-La documentation **0.20** sélectionne HTML vers PDF **0.6.0**, PDF vers HTML **0.8.4** et la démo interactive **0.4.3** ;
+La documentation **0.20** sélectionne HTML vers PDF **0.6.0**, PDF vers HTML **0.8.4** et la démo interactive **0.4.4** ;
 le core et Reader sont en **0.12.4** et **0.8.1**, avec des révisions exactes distinctes.
 Le core regroupe ses dix-huit PDF de référence originaux dans
 `resources/reference-documents/`, avec leurs noms et octets d’origine.

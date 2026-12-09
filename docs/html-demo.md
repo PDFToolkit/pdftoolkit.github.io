@@ -76,11 +76,24 @@ les applications choisissent explicitement ces
 
 La galerie reste disponible sans démarrer le moteur de conversion. Les imports
 nécessitent HTTPS ou localhost, les Workers, WebAssembly, Web Crypto et
-`DecompressionStream`. La démo 0.4.3 vérifie ces prérequis, puis instancie un petit
+`DecompressionStream`. La démo 0.4.4 vérifie ces prérequis, puis instancie un petit
 module WebAssembly dans le Worker de conversion. Elle teste aussi une suspension
 et une reprise JSPI réelles avant de choisir ce moteur ; sinon, elle choisit
 Asyncify embarqué. Asyncify exige toujours WebAssembly fonctionnel et ne
 contourne pas les restrictions du navigateur.
+
+Quand un prérequis manque à la page elle-même, le message le nomme. Seule une
+page sans contexte sécurisé est invitée à utiliser HTTPS ou localhost. Une page
+sans WebAssembly ou sans Workers est invitée à vérifier les réglages du
+navigateur et les extensions qui les restreignent. L’absence de fonctions Web
+Crypto ou de `DecompressionStream` demande un navigateur récent.
+
+WebAssembly peut être absent d’une page dans un navigateur qui le prend en
+charge. Deux causes sont connues. La préférence Firefox `javascript.options.wasm`
+le retire lorsqu’elle vaut `false`. NoScript supprime l’objet `WebAssembly` des
+pages et des Workers d’un site qui a sa permission `script` sans sa permission
+`wasm`. Autorisez WebAssembly pour ce site, puis rechargez la page. La démo ne
+contourne aucune de ces restrictions.
 
 En cas d’échec de démarrage, ouvrez **Diagnostic du moteur de conversion**, puis
 choisissez **Copier le diagnostic**. Si le presse-papiers est indisponible, le
@@ -101,10 +114,14 @@ d’exécution.
 
 Les dépassements du délai de démarrage sont distingués de ceux de l’inspection
 ou de la conversion PDF. Le rapport décrit l’étape observée, pas le réglage ou
-l’extension qui en est la cause. L’environnement Firefox 157 / Arch Linux /
-NoScript signalé n’a pas été reproduit : la résolution de son échec d’origine
-n’est donc pas confirmée. Le rapport seul ne permet pas de désigner NoScript ou
-une autre restriction comme responsable.
+l’extension qui en est la cause. Les deux causes ci-dessus donnent le même
+rapport : `runtime_capability` à l’étape `preparing-input`, avec l’indicateur
+`webAssembly` seul à `false`. C’est le rapport reçu de l’environnement
+Firefox 157 / Arch Linux / NoScript. Les tests de la démo le reproduisent dans
+de vrais moteurs lancés avec WebAssembly désactivé : Firefox par cette
+préférence, Chromium par V8 sans ses compilateurs JIT. Ils n’exécutent pas
+NoScript lui-même : la cause dans cet environnement reste donc à confirmer en y
+vérifiant la permission `wasm`.
 
 ## Lire les exemples visuels
 

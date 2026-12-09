@@ -25,7 +25,7 @@ This repository contains the shared prose, site assets, generator and deployment
 workflow. PHP code, executable examples, fixtures and original specification
 documents remain in [their package repositories](https://github.com/orgs/PDFToolkit/repositories).
 The module guides are published here from their released package sources.
-Documentation **0.20** selects HTML-to-PDF **0.6.0**, PDF-to-HTML **0.8.4** and the interactive demo **0.4.3**;
+Documentation **0.20** selects HTML-to-PDF **0.6.0**, PDF-to-HTML **0.8.4** and the interactive demo **0.4.4**;
 core and Reader are **0.12.4** and **0.8.1**, with exact revisions pinned separately.
 The core groups its eighteen original reference PDFs under
 `resources/reference-documents/`, preserving their original names and bytes.
