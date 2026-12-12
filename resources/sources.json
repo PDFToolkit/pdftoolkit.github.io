@@ -11,8 +11,8 @@
     {
       "name": "pdftoolkit/pdf-reader",
       "repository": "https://github.com/PDFToolkit/pdf-reader",
-      "version": "0.8.1",
-      "revision": "41bfcae6bc4bea76fe6a94486a0bb59c82d61e79",
+      "version": "0.8.2",
+      "revision": "b912f6c0f2ac96b7f78ef16608f1c108571d0889",
       "optional": true
     },
     {
@@ -39,15 +39,15 @@
     {
       "name": "pdftoolkit/pdf-to-html",
       "repository": "https://github.com/PDFToolkit/pdf-to-html",
-      "version": "0.8.4",
-      "revision": "f6c662140b0ff2abd98fe048d832cbc10fcd2c1b",
+      "version": "0.10.0",
+      "revision": "96cf123447d313de257dc7dae02d3ae00e181025",
       "optional": true
     },
     {
       "name": "pdftoolkit/pdf-codecs",
       "repository": "https://github.com/PDFToolkit/pdf-codecs",
-      "version": "0.1.1",
-      "revision": "cec87784274c69031edf52d535f08656bcc40ce9",
+      "version": "0.1.2",
+      "revision": "d2b504707310469ea5f645543b7f74f2490e3bb3",
       "optional": true
     },
     {

@@ -4,7 +4,7 @@ Explore real PDFs, their derived HTML, the PHP or LaTeX source behind each examp
 and the diagnostics that explain the result. The gallery keeps the input PDF,
 rendered page previews, exact HTML source and byte hashes together. Its code lives
 in the separately released [PDF-to-HTML demo 0.4](https://github.com/PDFToolkit/pdf-to-html-demo),
-using the stable [HTML converter 0.8](https://pdftoolkit.github.io/modules/to-html/index.html).
+using the stable [HTML converter 0.10](https://pdftoolkit.github.io/modules/to-html/index.html).
 
 ## Try an example first
 
@@ -58,6 +58,25 @@ also bounded to 16 million characters. Closing or reloading the page
 clears the session. The converter is designed for tagged PDF: visual similarity
 to an arbitrary untagged source is not guaranteed.
 
+An image that cannot be read does not stop the conversion of its document. It
+keeps a placeholder of its size and is named under **Diagnostics** with the
+reason; the rest of the document is converted. A JPEG that browsers display as
+the PDF defines it is reused as it is, whatever its dimensions. This includes a
+JPEG that only an embedded ICC profile or an Exif block set apart: it is copied
+without them. Reused JPEG data is not decoded, so damage inside it is not
+detected.
+
+An image that must be decoded is charged to the demo's cumulative budget of
+300,000 source instructions, one per sample: at most about 100,000 RGB pixels in
+a whole document. An image beyond that budget keeps a placeholder. Decoding runs
+in PHP compiled to WebAssembly, more slowly in Firefox than in Chromium, and an
+image is also decoded before the converter reports that it cannot represent it,
+CMYK for example. The 30-second limit can therefore be reached first, and it
+still stops the whole conversion. The
+[image guide](https://pdftoolkit.github.io/modules/to-html/image-codecs.html#images-that-cannot-be-converted)
+describes these cases and their diagnostics for PHP applications, which choose
+their own limits.
+
 The displayed result is isolated from the documentation page. Imported PDFs do
 not gain permission to execute scripts, submit forms or navigate the parent
 page. Downloads are created locally when requested.
@@ -73,7 +92,7 @@ explicitly.
 
 The gallery remains available without starting the conversion engine. Imports
 require HTTPS or localhost, Workers, WebAssembly, Web Crypto and
-`DecompressionStream`. Demo 0.4.4 checks these prerequisites, then instantiates a
+`DecompressionStream`. Demo 0.4.5 checks these prerequisites, then instantiates a
 small WebAssembly module inside the conversion Worker. It also tests an actual
 JSPI suspension and resumption before selecting that runtime; otherwise it
 selects bundled Asyncify. Asyncify still requires working WebAssembly and does

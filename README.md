@@ -25,8 +25,8 @@ This repository contains the shared prose, site assets, generator and deployment
 workflow. PHP code, executable examples, fixtures and original specification
 documents remain in [their package repositories](https://github.com/orgs/PDFToolkit/repositories).
 The module guides are published here from their released package sources.
-Documentation **0.20** selects HTML-to-PDF **0.6.0**, PDF-to-HTML **0.8.4** and the interactive demo **0.4.4**;
-core and Reader are **0.12.4** and **0.8.1**, with exact revisions pinned separately.
+Documentation **0.21** selects HTML-to-PDF **0.6.0**, PDF-to-HTML **0.10.0** and the interactive demo **0.4.5**;
+core and Reader are **0.12.4** and **0.8.2**, with exact revisions pinned separately.
 The core groups its eighteen original reference PDFs under
 `resources/reference-documents/`, preserving their original names and bytes.
 Public reference downloads keep their existing URLs.
@@ -43,7 +43,7 @@ The PHP libraries are available on Packagist. Install the core with Composer:
 composer require "pdftoolkit/pdf:^0.12.4"
 ```
 
-The documented release series are core **0.12**, Reader **0.8**, Images and Fonts **0.2**, OpenType **0.4**, Codecs **0.1**, PDF-to-HTML **0.8** and HTML-to-PDF **0.4**. They require **64-bit PHP 8.3 or later**; qualification covers PHP 8.3, 8.4 and 8.5. The source manifest pins exact versions and revisions. OpenType and Codecs have no PDF core dependency.
+The documented release series are core **0.12**, Reader **0.8**, Images and Fonts **0.2**, OpenType **0.4**, Codecs **0.1**, PDF-to-HTML **0.10** and HTML-to-PDF **0.4**. They require **64-bit PHP 8.3 or later**; qualification covers PHP 8.3, 8.4 and 8.5. The source manifest pins exact versions and revisions. OpenType and Codecs have no PDF core dependency.
 
 Choose the optional modules according to the files your application handles:
 
@@ -58,7 +58,7 @@ Choose the optional modules according to the files your application handles:
 
 The image/font/reader modules install the core. Fonts also installs the independent OpenType model; PDF-to-HTML installs Reader. Codecs is a separate pure-PHP decoder library. On explicit image decoding, Reader selects a qualified Ghostscript/prlimit native profile first, then the installed PHP library for unavailable capabilities. If neither is available, it gives an actionable Composer command; it never installs a dependency silently. The [image codec guide](https://pdftoolkit.github.io/modules/reader/image-codecs.html) documents exact profiles, budgets and metadata.
 
-PDF-to-HTML 0.8 derives semantic content from tagged PDFs with checked structure
+PDF-to-HTML 0.10 derives semantic content from tagged PDFs with checked structure
 associations, Unicode, images, tables, navigation and form fields. Its
 [clause ledger](https://pdftoolkit.github.io/modules/to-html/requirements.html)
 links the retained reference to executable decisions and independent tests.
@@ -69,7 +69,7 @@ explains isolated PDF export and the application-supplied rendering engine.
 Rendering, authentication and unsupported codecs remain explicit capabilities;
 the default profile executes no PDF scripts or form actions.
 
-PDF-to-HTML 0.8 preserves native MathML layout when mapping Layout placement,
+PDF-to-HTML 0.10 preserves native MathML layout when mapping Layout placement,
 including shared classes. Explicit author CSS and MathML display remain authoritative.
 The [MathML coverage guide](https://pdftoolkit.github.io/modules/to-html/coverage.html#mathml-placement-and-browser-integration)
 explains the rules and independent Chromium/Firefox checks.

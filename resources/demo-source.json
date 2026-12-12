@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/PDFToolkit/pdf-to-html-demo",
-  "version": "0.4.4",
-  "tag": "v0.4.4",
-  "revision": "11a4b67368b1499a91b5751215df115fbb511b8e"
+  "version": "0.4.5",
+  "tag": "v0.4.5",
+  "revision": "e3c419ceefc3af7432012fbb15e659361ec0384d"
 }

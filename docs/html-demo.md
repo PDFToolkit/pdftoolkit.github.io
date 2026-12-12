@@ -4,7 +4,7 @@ Explorez de vrais PDF, leur HTML dérivé, la source PHP ou LaTeX de chaque exem
 et les diagnostics qui expliquent le résultat. La galerie conserve ensemble le
 PDF source, les aperçus de ses pages, la source HTML exacte et les empreintes des
 fichiers. Son code appartient à la [démo PDF-to-HTML 0.4](https://github.com/PDFToolkit/pdf-to-html-demo),
-publiée séparément et utilisant le [convertisseur HTML 0.8](https://pdftoolkit.github.io/fr/modules/to-html/index.html) stable.
+publiée séparément et utilisant le [convertisseur HTML 0.10](https://pdftoolkit.github.io/fr/modules/to-html/index.html) stable.
 
 ## Essayer d’abord un exemple
 
@@ -61,6 +61,26 @@ pour l’aperçu sont aussi bornés à 16 millions de caractères. Fermer ou rec
 efface la session. Le convertisseur est conçu pour le PDF balisé : la ressemblance
 visuelle avec une source quelconque non balisée n’est pas garantie.
 
+Une image illisible n’arrête pas la conversion de son document. Elle garde un
+substitut de mêmes dimensions et est nommée dans **Diagnostics**, avec la
+raison ; le reste du document est converti. Un JPEG que les navigateurs
+affichent comme le PDF le définit est conservé tel quel, quelles que soient ses
+dimensions. C’est aussi le cas d’un JPEG que seul un profil ICC embarqué ou un
+bloc Exif distinguait : il est recopié sans eux. Un JPEG conservé n’est pas
+décodé : une altération de ses données n’est donc pas détectée.
+
+Une image qui doit être décodée est imputée au budget cumulatif de la démo,
+300 000 instructions de source, une par échantillon : au plus environ
+100 000 pixels RGB pour tout un document. Au-delà de ce budget, l’image garde un
+substitut. Le décodage s’exécute en PHP compilé en WebAssembly, plus lentement
+dans Firefox que dans Chromium, et une image est aussi décodée avant que le
+convertisseur signale qu’il ne peut pas la représenter, en CMYK par exemple. La
+limite de 30 secondes peut donc être atteinte avant, et elle arrête toujours
+toute la conversion. Le
+[guide des images](https://pdftoolkit.github.io/fr/modules/to-html/image-codecs.html#images-non-convertibles)
+décrit ces cas et leurs diagnostics pour les applications PHP, qui choisissent
+leurs propres limites.
+
 Le résultat affiché est isolé de la documentation. Les PDF importés n’obtiennent
 pas la permission d’exécuter des scripts, de soumettre des formulaires ou de
 naviguer dans la page parente. Les téléchargements sont créés localement sur demande.
@@ -76,7 +96,7 @@ les applications choisissent explicitement ces
 
 La galerie reste disponible sans démarrer le moteur de conversion. Les imports
 nécessitent HTTPS ou localhost, les Workers, WebAssembly, Web Crypto et
-`DecompressionStream`. La démo 0.4.4 vérifie ces prérequis, puis instancie un petit
+`DecompressionStream`. La démo 0.4.5 vérifie ces prérequis, puis instancie un petit
 module WebAssembly dans le Worker de conversion. Elle teste aussi une suspension
 et une reprise JSPI réelles avant de choisir ce moteur ; sinon, elle choisit
 Asyncify embarqué. Asyncify exige toujours WebAssembly fonctionnel et ne
