@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)
 
+## [0.21.0] - 2026-12-12
+
+- Sélectionner PDF vers HTML 0.10.0, Reader 0.8.2 et Codecs 0.1.2, et publier leurs guides français/anglais et leur API depuis les sources publiées exactes. Une image illisible garde désormais un substitut de mêmes dimensions et un diagnostic qui en donne la raison, au lieu d’arrêter la conversion de son document. Un JPEG que les navigateurs affichent comme le PDF le définit est conservé sans être décodé, y compris les fichiers progressifs dont le segment Adobe porte des octets d’application et ceux que seul un profil ICC embarqué ou un bloc Exif distinguait, recopiés sans eux.
+- Sélectionner la démo 0.4.5, reconstruite avec ces versions. Décrire en français et en anglais ce que deviennent les images d’un fichier importé et les limites de la démo : un JPEG conservé n’est pas décodé, les images décodées sont imputées à un budget de 300 000 instructions de source, et la limite de 30 secondes arrête toujours toute la conversion.
+- Préserver les onze exemples de la galerie et toutes les autres sélections de paquets.
+
 ## [0.20.1] - 2026-12-09
 
 - Sélectionner la démo 0.4.4. Quand un import ne peut pas démarrer parce qu’une capacité du navigateur manque à la page, son message nomme désormais cette capacité ; seule une page sans contexte sécurisé est invitée à utiliser HTTPS ou localhost. Les onze exemples de la galerie, les paquets du moteur et toutes les autres sélections de paquets sont préservés.

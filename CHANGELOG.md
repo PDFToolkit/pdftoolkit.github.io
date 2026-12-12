@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)
 
+## [0.21.0] - 2026-12-12
+
+- Select PDF-to-HTML 0.10.0, Reader 0.8.2 and Codecs 0.1.2, and publish their English/French guides and API from the exact released sources. An image that cannot be read now keeps a size-preserving placeholder and a diagnostic stating the reason instead of stopping the conversion of its document. A JPEG that browsers display as the PDF defines it is reused without being decoded, including progressive files whose Adobe segment carries application bytes and files that only an embedded ICC profile or an Exif block set apart, which are copied without them.
+- Select demo 0.4.5, rebuilt with these releases. Describe in English and French what happens to the images of an imported file and the limits of the demo: reused JPEG data is not decoded, decoded images are charged to a budget of 300,000 source instructions, and the 30-second limit still stops the whole conversion.
+- Preserve the eleven gallery examples and every other package selection.
+
 ## [0.20.1] - 2026-12-09
 
 - Select demo 0.4.4. When an import cannot start because the page lacks a browser capability, its message now names that capability; only a page without a secure context is asked to use HTTPS or localhost. Preserve the eleven gallery examples, the runtime packages and every other package selection.
